@@ -21,6 +21,8 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/directory" className="text-gray-300 hover:text-white">API Directory</Link>
             {user && <Link to="/dashboard" className="text-gray-300 hover:text-white">Dashboard</Link>}
+            {user && <Link to="/collections" className="text-gray-300 hover:text-white">Collections</Link>}
+            {user && <Link to="/monitors" className="text-gray-300 hover:text-white">Monitors</Link>}
           </div>
 
           <div className="flex items-center space-x-4">

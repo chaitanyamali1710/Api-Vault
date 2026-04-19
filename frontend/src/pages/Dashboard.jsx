@@ -14,9 +14,18 @@ const Dashboard = () => {
 
   const fetchDashboardData = async () => {
     try {
-      const { data } = await api.get('/user/saved-apis');
-      setStats({ savedAPIs: data.data.length, testedAPIs: 0, collections: user.customCollections?.length || 0 });
-      setRecentAPIs(data.data.slice(0,3));
+      const [savedRes, testedRes] = await Promise.all([api.get('/user/saved-apis'), api.get('/user/tested-apis')]);
+      const saved = savedRes.data.data || [];
+      const tested = testedRes.data.data || [];
+      setStats({ savedAPIs: saved.length, testedAPIs: tested.length, collections: user.customCollections?.length || 0 });
+      // merge recent saved + tested, unique by _id
+      const combined = [...saved, ...tested];
+      const seen = new Set();
+      const unique = [];
+      for (const a of combined) {
+        if (!seen.has(a._id)) { unique.push(a); seen.add(a._id); }
+      }
+      setRecentAPIs(unique.slice(0,3));
     } catch (error) { console.error('Error fetching dashboard data:', error); } finally { setLoading(false); }
   };
 

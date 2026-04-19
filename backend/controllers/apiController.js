@@ -1,6 +1,7 @@
 const API = require('../models/API');
 const User = require('../models/User');
 const axios = require('axios');
+const jwt = require('jsonwebtoken');
 
 exports.getAllAPIs = async (req, res) => {
   try {
@@ -58,6 +59,25 @@ exports.testAPI = async (req, res) => {
     api.lastChecked = Date.now();
     api.healthStatus = 'healthy';
     await api.save();
+    // If request contains a valid token, record this API as tested for that user
+    try {
+      const authHeader = req.headers.authorization;
+      if (authHeader && authHeader.startsWith('Bearer ')) {
+        const token = authHeader.split(' ')[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const user = await User.findById(decoded.id);
+        if (user) {
+          user.testedAPIs = user.testedAPIs || [];
+          // move to front, avoid duplicates
+          user.testedAPIs = user.testedAPIs.filter(id => id.toString() !== api._id.toString());
+          user.testedAPIs.unshift(api._id);
+          if (user.testedAPIs.length > 50) user.testedAPIs.pop();
+          await user.save();
+        }
+      }
+    } catch (recErr) {
+      console.error('Record test error:', recErr.message);
+    }
     res.status(200).json({ success: true, data: { status: response.status, statusText: response.statusText, headers: response.headers, data: response.data, responseTime } });
   } catch (error) {
     console.error('Test API error:', error);
@@ -160,6 +180,22 @@ exports.saveAPI = async (req, res) => {
   } catch (error) {
     console.error('Save API error:', error);
     res.status(500).json({ success: false, message: 'Error saving API', error: error.message });
+  }
+};
+
+exports.unsaveAPI = async (req, res) => {
+  try {
+    const api = await API.findById(req.params.id);
+    if (!api) return res.status(404).json({ success: false, message: 'API not found' });
+    const user = await User.findById(req.user.id);
+    user.savedAPIs = user.savedAPIs.filter(id => id.toString() !== api._id.toString());
+    await user.save();
+    api.savedByUsers = api.savedByUsers.filter(id => id.toString() !== user._id.toString());
+    await api.save();
+    res.status(200).json({ success: true, message: 'API removed from your collection' });
+  } catch (error) {
+    console.error('Unsave API error:', error);
+    res.status(500).json({ success: false, message: 'Error removing API from collection', error: error.message });
   }
 };
 

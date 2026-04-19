@@ -14,5 +14,11 @@ body {
 }
 
 .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
-.gradient-text { @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-primary-600; }
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-primary-600;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
 .card-hover { @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary-500/20; }

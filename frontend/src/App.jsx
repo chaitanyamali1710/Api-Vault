@@ -10,7 +10,12 @@ import Dashboard from './pages/Dashboard';
 import APIDirectory from './pages/APIDirectory';
 import APIDetail from './pages/APIDetail';
 import MyCollection from './pages/MyCollection';
+import MyTests from './pages/MyTests';
 import NotFound from './pages/NotFound';
+
+import Collections from './pages/Collections';
+import CollectionDetail from './pages/CollectionDetail';
+import Monitors from './pages/Monitors';
 
 const ProtectedRoute = ({ children }) => { const { user } = useContext(AuthContext); if (!user) return <Navigate to="/login" replace />; return children; };
 const PublicRoute = ({ children }) => { const { user } = useContext(AuthContext); if (user) return <Navigate to="/dashboard" replace />; return children; };
@@ -28,6 +33,10 @@ function App() {
           <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/collection" element={<ProtectedRoute><MyCollection /></ProtectedRoute>} />
+          <Route path="/tested" element={<ProtectedRoute><MyTests /></ProtectedRoute>} />
+          <Route path="/collections" element={<ProtectedRoute><Collections /></ProtectedRoute>} />
+          <Route path="/collections/:id" element={<ProtectedRoute><CollectionDetail /></ProtectedRoute>} />
+          <Route path="/monitors" element={<ProtectedRoute><Monitors /></ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -33,8 +33,117 @@ const sampleAPIs = [
     rateLimits: { free: { requests: 50, period: 'minute', resetTime: '1 minute' } },
     healthStatus: 'healthy',
     tags: ['crypto','bitcoin','prices']
+  },
+  {
+    name: 'JSONPlaceholder',
+    description: 'Fake online REST API for testing and prototyping',
+    category: 'Testing',
+    baseURL: 'https://jsonplaceholder.typicode.com',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/posts', description: 'List posts', parameters: [{ name: 'userId', type: 'number', required: false, description: 'Filter by user id', example: 1 }] }],
+    tags: ['testing','placeholder','rest']
+  },
+  {
+    name: 'Dog CEO',
+    description: 'Dog pictures API',
+    category: 'Animals',
+    baseURL: 'https://dog.ceo/api',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/breeds/image/random', description: 'Random dog image', parameters: [] }],
+    tags: ['dog','images','animals']
+  },
+  {
+    name: 'Cat Facts',
+    description: 'Daily cat facts',
+    category: 'Animals',
+    baseURL: 'https://catfact.ninja',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/fact', description: 'Random cat fact', parameters: [] }],
+    tags: ['cat','facts','animals']
+  },
+  {
+    name: 'Bored API',
+    description: 'Suggests random activities to do when bored',
+    category: 'Productivity',
+    baseURL: 'https://www.boredapi.com/api',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/activity', description: 'Get a random activity', parameters: [] }],
+    tags: ['bored','activity','random']
+  },
+  {
+    name: 'Numbers API',
+    description: 'Facts about numbers (math, trivia, date, year)',
+    category: 'Utilities',
+    baseURL: 'http://numbersapi.com',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/random/trivia', description: 'Random number trivia', parameters: [] }],
+    tags: ['numbers','trivia','math']
+  },
+  {
+    name: 'Open-Meteo',
+    description: 'Free weather forecast API (no API key)',
+    category: 'Weather',
+    baseURL: 'https://api.open-meteo.com/v1',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/forecast', description: 'Weather forecast by latitude/longitude', parameters: [{ name: 'latitude', type: 'number', required: true }, { name: 'longitude', type: 'number', required: true }, { name: 'hourly', type: 'string', required: false, example: 'temperature_2m' }] }],
+    tags: ['weather','forecast','open']
+  },
+  {
+    name: 'Advice Slip',
+    description: 'Random pieces of advice',
+    category: 'Fun',
+    baseURL: 'https://api.adviceslip.com',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/advice', description: 'Random advice', parameters: [] }],
+    tags: ['advice','fun','random']
+  },
+  {
+    name: 'TheMealDB',
+    description: 'Meal recipes and ingredients',
+    category: 'Food',
+    baseURL: 'https://www.themealdb.com/api/json/v1/1',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/search.php', description: 'Search meals by name', parameters: [{ name: 's', type: 'string', required: true, description: 'Meal name', example: 'Arrabiata' }] }],
+    tags: ['food','recipes','meals']
+  },
+  {
+    name: 'TheCocktailDB',
+    description: 'Cocktail recipes and images',
+    category: 'Food',
+    baseURL: 'https://www.thecocktaildb.com/api/json/v1/1',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/search.php', description: 'Search cocktails by name', parameters: [{ name: 's', type: 'string', required: true, example: 'Margarita' }] }],
+    tags: ['cocktail','drinks','recipes']
+  },
+  {
+    name: 'Agify',
+    description: 'Predict age from a name',
+    category: 'Utilities',
+    baseURL: 'https://api.agify.io',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/', description: 'Predict age by name', parameters: [{ name: 'name', type: 'string', required: true, example: 'michael' }] }],
+    tags: ['age','prediction','name']
+  },
+  {
+    name: 'Genderize',
+    description: 'Predict gender from a name',
+    category: 'Utilities',
+    baseURL: 'https://api.genderize.io',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/', description: 'Predict gender by name', parameters: [{ name: 'name', type: 'string', required: true, example: 'alex' }] }],
+    tags: ['gender','prediction','name']
+  },
+  {
+    name: 'JokeAPI',
+    description: 'Programmatic jokes API',
+    category: 'Fun',
+    baseURL: 'https://v2.jokeapi.dev',
+    authType: 'none',
+    endpoints: [{ method: 'GET', path: '/joke/Any', description: 'Random joke', parameters: [] }],
+    tags: ['joke','fun','random']
   }
 ];
+
 
 const seedDatabase = async () => {
   try {

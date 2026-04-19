@@ -13,7 +13,7 @@ const userSchema = new mongoose.Schema({
     required: [true, 'Please provide an email'],
     unique: true,
     lowercase: true,
-    match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please provide a valid email']
+    match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please provide a valid email']
   },
   password: {
     type: String,
@@ -31,6 +31,7 @@ const userSchema = new mongoose.Schema({
     default: 'https://ui-avatars.com/api/?background=random'
   },
   savedAPIs: [{ type: mongoose.Schema.Types.ObjectId, ref: 'API' }],
+  testedAPIs: [{ type: mongoose.Schema.Types.ObjectId, ref: 'API' }],
   customCollections: [{
     name: String,
     apis: [{ type: mongoose.Schema.Types.ObjectId, ref: 'API' }],
